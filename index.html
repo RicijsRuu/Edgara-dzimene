@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="lv">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SEKIRO // 1. Posms — Atslēgas Kvests</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&family=JetBrains+Mono:wght@400;600;700&display=swap');
+
+  :root {
+    --bg: #09090d;
+    --panel: #13131a;
+    --panel-light: #1b1b24;
+    --border: #2c2c3a;
+    --red: #e03131;
+    --gold: #f59f00;
+    --green: #40c057;
+    --text: #f1f3f5;
+    --muted: #909296;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    background-color: var(--bg);
+    color: var(--text);
+    font-family: 'JetBrains Mono', monospace;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 24px 16px;
+    background-image: radial-gradient(circle at 50% 0%, #241215 0%, #09090d 75%);
+  }
+
+  .container {
+    max-width: 760px;
+    width: 100%;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 32px;
+    box-shadow: 0 25px 60px rgba(0, 0, 0, 0.85), 0 0 30px rgba(224, 49, 49, 0.12);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .kanji-bg {
+    position: absolute;
+    right: -15px;
+    top: -20px;
+    font-size: 9rem;
+    color: rgba(255, 255, 255, 0.025);
+    pointer-events: none;
+    user-select: none;
+  }
+
+  /* Header */
+  .header {
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 18px;
+    margin-bottom: 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .badge {
+    background: rgba(224, 49, 49, 0.15);
+    border: 1px solid rgba(224, 49, 49, 0.4);
+    color: #ff8787;
+    padding: 4px 12px;
+    border-radius: 6px;
+    font-size: 0.78rem;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+  }
+
+  .lives {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.8rem;
+    color: var(--muted);
+  }
+
+  .orb {
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: radial-gradient(circle, #ff8787, var(--red));
+    box-shadow: 0 0 10px var(--red);
+    transition: 0.3s;
+  }
+
+  .orb.lost {
+    background: #2c2e33;
+    box-shadow: none;
+    opacity: 0.4;
+  }
+
+  h1, h2 {
+    font-family: 'Cinzel', serif;
+    color: var(--gold);
+    letter-spacing: 1px;
+  }
+
+  h1 {
+    font-size: 1.75rem;
+    margin-bottom: 10px;
+  }
+
+  .intro-text {
+    color: #ced4da;
+    font-size: 0.92rem;
+    line-height: 1.65;
+    margin-bottom: 24px;
+  }
+
+  /* Step Cards */
+  .step-box {
+    background: var(--panel-light);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 22px;
+    margin-bottom: 22px;
+    transition: border-color 0.3s;
+  }
+
+  .step-box.solved {
+    border-color: var(--green);
+  }
+
+  .step-title {
+    color: var(--gold);
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    margin-bottom: 14px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .task-item {
+    margin-bottom: 16px;
+    padding-bottom: 14px;
+    border-bottom: 1px dashed rgba(255,255,255,0.08);
+    font-size: 0.92rem;
+    line-height: 1.6;
+  }
+
+  .task-item:last-of-type {
+    border-bottom: none;
+    margin-bottom: 10px;
+    padding-bottom: 0;
+  }
+
+  .math-formula {
+    display: inline-block;
+    background: #0c0c10;
+    border: 1px solid #373a40;
+    padding: 4px 12px;
+    border-radius: 6px;
+    color: #ffd43b;
+    font-weight: 700;
+    font-size: 1.05rem;
+    margin: 4px 0;
+  }
+
+  .xyz-inputs {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin-top: 16px;
+  }
+
+  .input-group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .input-group label {
+    font-size: 0.8rem;
+    color: var(--gold);
+    font-weight: 700;
+  }
+
+  input[type="number"], input[type="text"] {
+    background: #0c0c10;
+    border: 1px solid #373a40;
+    color: #fff;
+    padding: 12px 14px;
+    border-radius: 8px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 1rem;
+    width: 100%;
+    outline: none;
+    transition: border-color 0.2s;
+  }
+
+  input:focus {
+    border-color: var(--gold);
+  }
+
+  .btn {
+    background: var(--red);
+    color: #fff;
+    border: none;
+    padding: 13px 24px;
+    font-family: 'Cinzel', serif;
+    font-weight: 700;
+    font-size: 0.95rem;
+    letter-spacing: 1.5px;
+    border-radius: 8px;
+    cursor: pointer;
+    margin-top: 16px;
+    transition: transform 0.15s, background 0.2s;
+    width: 100%;
+  }
+
+  .btn:hover {
+    background: #c92a2a;
+    transform: translateY(-1px);
+  }
+
+  .btn-gold {
+    background: var(--gold);
+    color: #000;
+  }
+
+  .btn-gold:hover {
+    background: #fab005;
+  }
+
+  .sentences-list {
+    list-style: none;
+    counter-reset: sent;
+    margin: 14px 0 18px 0;
+  }
+
+  .sentences-list li {
+    counter-increment: sent;
+    padding: 8px 12px;
+    background: rgba(0, 0, 0, 0.25);
+    border-radius: 6px;
+    margin-bottom: 8px;
+    font-size: 0.9rem;
+    line-height: 1.5;
+  }
+
+  .sentences-list li::before {
+    content: counter(sent) ". ";
+    color: var(--gold);
+    font-weight: 700;
+  }
+
+  .feedback {
+    margin-top: 12px;
+    padding: 12px;
+    border-radius: 8px;
+    font-size: 0.88rem;
+    display: none;
+  }
+
+  .feedback.err {
+    display: block;
+    background: rgba(224, 49, 49, 0.18);
+    border: 1px solid var(--red);
+    color: #ffa8a8;
+    animation: shake 0.3s ease;
+  }
+
+  .feedback.ok {
+    display: block;
+    background: rgba(64, 192, 87, 0.15);
+    border: 1px solid var(--green);
+    color: #b2f2bb;
+  }
+
+  /* Final Card (2. puse) */
+  .final-reward {
+    display: none;
+    background: linear-gradient(145deg, #1b1815, #121217);
+    border: 2px solid var(--gold);
+    border-radius: 14px;
+    padding: 28px;
+    text-align: center;
+    margin-top: 20px;
+    box-shadow: 0 0 35px rgba(245, 159, 0, 0.25);
+    animation: popIn 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .key-box {
+    display: inline-block;
+    background: #09090d;
+    border: 1px dashed var(--gold);
+    padding: 14px 28px;
+    border-radius: 10px;
+    margin: 14px 0;
+  }
+
+  .key-letters {
+    font-size: 2.4rem;
+    font-weight: 900;
+    color: var(--gold);
+    letter-spacing: 8px;
+  }
+
+  .morse-box {
+    margin-top: 14px;
+    padding: 14px;
+    background: rgba(224, 49, 49, 0.12);
+    border: 1px solid rgba(224, 49, 49, 0.4);
+    border-radius: 8px;
+  }
+
+  .morse-code {
+    font-size: 1.8rem;
+    font-weight: 700;
+    letter-spacing: 6px;
+    color: #fff;
+    margin-top: 6px;
+  }
+
+  @keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-6px); }
+    75% { transform: translateX(6px); }
+  }
+
+  @keyframes popIn {
+    from { opacity: 0; transform: scale(0.92) translateY(15px); }
+    to { opacity: 1; transform: scale(1) translateY(0); }
+  }
+
+  @media (max-width: 540px) {
+    .xyz-inputs {
+      grid-template-columns: 1fr;
+    }
+    .container {
+      padding: 20px;
+    }
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <div class="kanji-bg">忍</div>
+
+  <div class="header">
+    <span class="badge">1. POSMS // ŠIFRA ATSLĒGA</span>
+    <div class="lives">
+      <span>DZĪVĪBAS:</span>
+      <div class="orb" id="orb-1"></div>
+      <div class="orb" id="orb-2"></div>
+      <div class="orb" id="orb-3"></div>
+    </div>
+  </div>
+
+  <h1>Daudz laimes dzimšanas dienā, Edgar! ⚔️</h1>
+  <p class="intro-text">
+    Pirms dodies meklēt fiziskās norādes pa istabu, tev jāatbloķē <strong>1. atslēgas daļa</strong> un pirmā koordināta. <em>Hesitation is defeat!</em>
+  </p>
+
+  <!-- 1. SOLIS: X, Y, Z -->
+  <div class="step-box" id="step-1">
+    <div class="step-title">
+      <span>1. SOLIS // ATRISINI SKAITĻUS (X, Y, Z)</span>
+      <span id="step-1-status">🔒 SLĒGTS</span>
+    </div>
+
+    <div class="task-item">
+      <strong>X</strong> = Dots <span class="math-formula">f(x) = x · e<sup>2x−2</sup></span> — atrodi atvasinājuma vērtību <strong>f'(1)</strong>.
+    </div>
+
+    <div class="task-item">
+      <strong>Y</strong> = Cik dimensijās pārvietojas skvoša bumbiņa, ja ignorē gaisa pretestību un tās trajektorija ir plaknē?
+    </div>
+
+    <div class="task-item">
+      <strong>Z</strong> = Kāda ir molmasa savienojumam, bez kura mēs nevarētu elpot? Dali to ar <strong>4</strong>.
+    </div>
+
+    <div class="xyz-inputs">
+      <div class="input-group">
+        <label for="inp-x">Skaitlis X</label>
+        <input type="number" id="inp-x" placeholder="?">
+      </div>
+      <div class="input-group">
+        <label for="inp-y">Skaitlis Y</label>
+        <input type="number" id="inp-y" placeholder="?">
+      </div>
+      <div class="input-group">
+        <label for="inp-z">Skaitlis Z</label>
+        <input type="number" id="inp-z" placeholder="?">
+      </div>
+    </div>
+
+    <button class="btn" id="btn-check-xyz" onclick="checkXYZ()">PĀRBAUDĪT X, Y, Z ⚔️</button>
+    <div class="feedback" id="fb-1"></div>
+  </div>
+
+  <!-- 2. SOLIS: TEIKUMU DEŠIFRĒŠANA -->
+  <div class="step-box" id="step-2" style="display: none;">
+    <div class="step-title">
+      <span>2. SOLIS // ATŠIFRĒ SLĒPTO NORĀDI</span>
+      <span id="step-2-status">🔒 SLĒGTS</span>
+    </div>
+
+    <p style="font-size: 0.9rem; color: #ced4da; line-height: 1.55;">
+      Tagad katrā zemāk esošajā rindiņā paņem tikai <strong>X-to (3.)</strong> vārdu, tad <strong>Y-to (2.)</strong> vārdu, tad <strong>Z-to (4.)</strong> vārdu un tā uz riņķi (<code>3 - 2 - 4 - 3 - 2 - 4 - 3</code>):
+    </p>
+
+    <ol class="sentences-list">
+      <li>Sagatavo raketi nākamajai sērijai kortā.</li>
+      <li>Seko norādei, ko atstāja šinobi.</li>
+      <li>Šoreiz pat vecmammiņa tev liks apmulst, jo viņa mācēs labāk.</li>
+      <li>Lai uzvarētu, vajadzēs perfektu reakciju.</li>
+      <li>Pieliec nedaudz spēka pie sava skvoša sitiena!</li>
+      <li>Elektronam izdevās strauji pakāpties enerģijas līmenī.</li>
+      <li>Bumbiņa atlec augstāk pēc sasilšanas.</li>
+    </ol>
+
+    <div class="input-group">
+      <label for="inp-phrase">Ieraksti atšifrēto teikumu (pilnu teikumu):</label>
+      <input type="text" id="inp-phrase" placeholder="Ieraksti iegūto teikumu šeit...">
+    </div>
+
+    <button class="btn btn-gold" id="btn-check-phrase" onclick="checkPhrase()">ATBLOĶĒT 1. ATSLĒGAS DAĻU 🔓</button>
+    <div class="feedback" id="fb-2"></div>
+  </div>
+
+  <!-- FINĀLA ATBILDES KARTE (2. PUSE) -->
+  <div class="final-reward" id="final-reward">
+    <span class="badge" style="border-color: var(--gold); color: var(--gold);">SHINOBI EXECUTION // 1. POSMS PABEIGTS</span>
+    <h2 style="margin-top: 12px; font-size: 1.5rem;">Pieraksti vai iegaumē šos datus!</h2>
+    <p style="font-size: 0.9rem; color: #ced4da; margin-top: 8px;">
+      Tie tev būs nepieciešami tālākajā ceļā pa istabu:
+    </p>
+
+    <div class="key-box">
+      <div style="font-size: 0.75rem; color: var(--muted); text-transform: uppercase; letter-spacing: 1px;">1. ATSLĒGAS DAĻA</div>
+      <div class="key-letters">Z E</div>
+    </div>
+
+    <div class="morse-box">
+      <div style="font-size: 0.78rem; color: #ff8787; text-transform: uppercase; letter-spacing: 1.5px;">MORZAS KODA FRAGMENTS [ I ]</div>
+      <div class="morse-code">--.. &nbsp; .-</div>
+    </div>
+
+    <p style="margin-top: 18px; font-size: 0.95rem; color: #fff; line-height: 1.6;">
+      Tagad dodies pildīt atšifrēto norādi:<br>
+      <strong style="color: var(--gold);">"Nākamajai norādei tev vajadzēs nedaudz pakāpties augstāk."</strong>
+    </p>
+  </div>
+</div>
+
+<script>
+  let lives = 3;
+
+  function loseLife() {
+    if (lives > 0) {
+      const orb = document.getElementById(`orb-${lives}`);
+      if (orb) orb.classList.add('lost');
+      lives--;
+    }
+    if (lives === 0) {
+      setTimeout(() => {
+        alert("💀 HESITATION IS DEFEAT! Visas 3 dzīvības iztērētas — pat mana vecmammiņa māk labāk! Sākam no jauna.");
+        location.reload();
+      }, 300);
+    }
+  }
+
+  function checkXYZ() {
+    const x = parseInt(document.getElementById('inp-x').value, 10);
+    const y = parseInt(document.getElementById('inp-y').value, 10);
+    const z = parseInt(document.getElementById('inp-z').value, 10);
+    const fb = document.getElementById('fb-1');
+
+    if (x === 3 && y === 2 && z === 4) {
+      fb.className = 'feedback ok';
+      fb.innerHTML = "⚔️ <strong>PERFECT DEFLECT!</strong> X = 3, Y = 2, Z = 4 ir pareizi! 2. solis ir atbloķēts.";
+      document.getElementById('step-1').classList.add('solved');
+      document.getElementById('step-1-status').innerText = "✅ ATRISINĀTS";
+      document.getElementById('step-1-status').style.color = "#40c057";
+      document.getElementById('btn-check-xyz').disabled = true;
+
+      const step2 = document.getElementById('step-2');
+      step2.style.display = 'block';
+      step2.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    } else {
+      loseLife();
+      fb.className = 'feedback err';
+      fb.innerHTML = "❌ <strong>NEPAREIZI!</strong> Pārbaudi atvasinājumu f'(1), dimensijas vai O₂ molmasu! (Pat vecmammiņa rēķina ātrāk!)";
+    }
+  }
+
+  function normalizeText(str) {
+    return str
+      .toLowerCase()
+      .normalize("NFD")
+      .replace(/[\u0300-\u036f]/g, "")
+      .replace(/[^a-z0-9\s]/g, "")
+      .replace(/\s+/g, " ")
+      .trim();
+  }
+
+  function checkPhrase() {
+    const raw = document.getElementById('inp-phrase').value;
+    const clean = normalizeText(raw);
+    const fb = document.getElementById('fb-2');
+
+    // Pieņem gan ar garumzīmēm, gan bez garumzīmēm
+    const target = "nakamajai noradei tev vajadzes nedaudz pakapties augstak";
+
+    if (clean === target) {
+      fb.className = 'feedback ok';
+      fb.innerHTML = "🔓 <strong>ATBLOĶĒTS!</strong> Skaties zemāk savu 1. atslēgas daļu un Morzas kodu!";
+      document.getElementById('step-2').classList.add('solved');
+      document.getElementById('step-2-status').innerText = "✅ ATRISINĀTS";
+      document.getElementById('step-2-status').style.color = "#40c057";
+      document.getElementById('btn-check-phrase').disabled = true;
+
+      const reward = document.getElementById('final-reward');
+      reward.style.display = 'block';
+      reward.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    } else {
+      loseLife();
+      fb.className = 'feedback err';
+      fb.innerHTML = "❌ <strong>NEPAREIZS TEIKUMS!</strong> Skaiti vārdus rūpīgi secībā: 3. vārds, 2. vārds, 4. vārds, 3., 2., 4., 3.!";
+    }
+  }
+</script>
+
+</body>
+</html>
